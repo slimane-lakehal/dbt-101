@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Cleaned products from Shopify. One row per product."
+    columns:
+      - name: product_id
+        description: "Unique product identifier (PK)"
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: "Product display title"
+        tests:
+          - not_null
+
+      - name: product_status
+        description: "Lifecycle status of the product"
+        tests:
+          - accepted_values:
+              values: ['active', 'archived', 'draft']
+
+      - name: price_usd
+        description: "Base price in USD"

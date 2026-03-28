@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer data from Shopify. One row per customer."
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier (PK)"
+        tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: "Customer email address"
+        tests:
+          - not_null
+
+      - name: full_name
+        description: "Concatenated first and last name"
+
+      - name: customer_since
+        description: "Timestamp of account creation"
+        tests:
+          - not_null
+
+      - name: is_email_verified
+        description: "Whether the customer has verified their email"

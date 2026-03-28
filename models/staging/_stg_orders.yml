@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Cleaned and renamed orders from Shopify. One row per order."
+    columns:
+      - name: order_id
+        description: "Unique order identifier (PK)"
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "FK to stg_customers"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: ordered_at
+        description: "Timestamp when the order was placed (UTC)"
+        tests:
+          - not_null
+
+      - name: revenue_usd
+        description: "Total order revenue in USD (taxes included, discounts not yet deducted)"
+
+      - name: discount_usd
+        description: "Total discount amount in USD"
+
+      - name: payment_status
+        description: "Payment status as reported by Shopify"
+        tests:
+          - accepted_values:
+              values: ['paid', 'pending', 'refunded', 'voided', 'partially_refunded', 'partially_paid']
+
+      - name: fulfillment_status
+        description: "Shipping/fulfillment status"

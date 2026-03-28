@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: >
+      Orders joined with customer data. Ephemeral — inlined as a CTE into downstream marts.
+      Not queryable directly.
+    columns:
+      - name: order_id
+        description: "FK from stg_orders"
+      - name: net_revenue_usd
+        description: "Revenue after discounts"
+      - name: customer_age_days_at_order
+        description: "How many days old the customer account was when they placed this order"

@@ -1,0 +1,25 @@
+# Copy this file to ~/.dbt/profiles.yml and fill in your values.
+# NEVER commit the real profiles.yml to Git — it contains credentials.
+
+dbt_101:
+  target: dev
+  outputs:
+
+    dev:
+      type: bigquery
+      method: oauth                    # uses `gcloud auth application-default login`
+      project: YOUR_GCP_PROJECT_ID     # e.g. my-company-data-dev
+      dataset: dbt_dev_yourname        # each dev gets their own dataset
+      threads: 4
+      timeout_seconds: 300
+      location: EU                     # or US
+
+    prod:
+      type: bigquery
+      method: service-account
+      project: YOUR_GCP_PROJECT_ID
+      dataset: dbt_prod
+      threads: 8
+      timeout_seconds: 300
+      location: EU
+      keyfile: /path/to/service-account-keyfile.json

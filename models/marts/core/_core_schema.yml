@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      Fact table — one row per order. Source of truth for revenue reporting.
+      Partitioned by ordered_at (day), clustered by customer_id and payment_status.
+    columns:
+      - name: order_id
+        description: "Unique order identifier (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "FK to dim_customers"
+        tests:
+          - not_null
+      - name: ordered_at
+        description: "Timestamp when the order was placed"
+        tests:
+          - not_null
+      - name: net_revenue_usd
+        description: "Revenue after discounts, in USD. Excludes cancelled orders."
+      - name: payment_status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['paid', 'pending', 'refunded', 'voided', 'partially_refunded', 'partially_paid']
+
+  - name: dim_customers
+    description: >
+      Customer dimension — one row per customer, enriched with lifetime order aggregates.
+      Rebuilt daily as a full table refresh.
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier (PK)"
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Customer email (may be null for guest checkouts)"
+      - name: lifetime_value_usd
+        description: "Sum of net_revenue_usd across all non-cancelled orders"
+      - name: customer_segment
+        description: "Segmentation: prospect (no orders), one_time, repeat, vip (LTV >= $1000)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['prospect', 'one_time', 'repeat', 'vip']

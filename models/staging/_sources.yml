@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: shopify
+    schema: raw_shopify
+    description: "Raw tables loaded by Fivetran from Shopify. Do not query directly — use staging models."
+    freshness:
+      warn_after: { count: 12, period: hour }
+      error_after: { count: 24, period: hour }
+    loaded_at_field: _fivetran_synced
+
+    tables:
+      - name: orders
+        description: "Raw orders from Shopify"
+      - name: customers
+        description: "Raw customers from Shopify"
+      - name: products
+        description: "Raw products from Shopify"

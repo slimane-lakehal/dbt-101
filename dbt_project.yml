@@ -1,0 +1,40 @@
+name: 'dbt_101'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_101'
+
+# File paths
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Default materializations per layer
+models:
+  dbt_101:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ['staging']
+    intermediate:
+      +materialized: ephemeral
+      +tags: ['intermediate']
+    marts:
+      +materialized: table
+      +tags: ['marts']
+      core:
+        +schema: core
+      marketing:
+        +schema: marketing
+
+# Seed configuration
+seeds:
+  dbt_101:
+    +schema: seeds

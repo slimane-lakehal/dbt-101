@@ -1,0 +1,15 @@
+target/
+dbt_packages/
+logs/
+
+# Never commit real credentials
+profiles.yml
+.env
+*.env.*
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.pyc
+__pycache__/
